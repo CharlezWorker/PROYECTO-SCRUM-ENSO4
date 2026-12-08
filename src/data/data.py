@@ -5,6 +5,7 @@ import pandas as pd
 
 class ErrorDatos(Exception):
     #Defino un error propio para mostrar mensajes claros cuando hay problemas con los datos
+    pass
 
 def detectar_dialecto(ruta):
     #Abro el archivo 
