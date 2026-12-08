@@ -48,3 +48,19 @@ def cargar_modelo(ruta):
         raise ErrorDatos("El fichero no contiene un modelo válido")
     return info
 
+def describir(info):
+    """Texto con la descripción, el método, los hiperparámetros y las métricas."""
+    modelo = info["modelo"]
+    lineas = [
+        f"Descripción: previsión de demanda eléctrica a {info['horizonte']} plazo",
+        f"  Variable observada: {info['variable']} (MW)",
+        f"  Paso temporal: {info['paso']}",
+        f"  Guardado el: {info['fecha']}",
+        f"Método: {info['algoritmo']} ({type(modelo)._name_})",
+        f"  Características: {', '.join(getattr(modelo, 'feature_names_in_', []))}",
+        "Hiperparámetros:",
+        *[f"  {n} = {v}" for n, v in modelo.get_params().items()],
+        "Métricas en test:",
+        *[f"  {n} = {v:.2f}" for n, v in info["metricas"].items()],
+    ]
+    return "\n".join(lineas)
