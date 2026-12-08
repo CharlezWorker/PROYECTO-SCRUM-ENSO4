@@ -27,7 +27,7 @@ def crear_caracteristicas(serie, indice, retardos):
 
     #añadimos info sobre la hora, el día de la semana y el mes
     x["hora"] = indice.hour + indice.minute / 60
-    x["dia_semana"] = indice.dayofweek
+    x["dia_semana"] = indice.day_of_week
     x["mes"] = indice.month
 
     #añadimos la demanda que hubo en los días anteriores 

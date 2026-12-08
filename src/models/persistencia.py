@@ -56,7 +56,7 @@ def describir(info):
         f"  Variable observada: {info['variable']} (MW)",
         f"  Paso temporal: {info['paso']}",
         f"  Guardado el: {info['fecha']}",
-        f"Método: {info['algoritmo']} ({type(modelo)._name_})",
+        f"Método: {info['algoritmo']} ({type(modelo).__name__})",
         f"  Características: {', '.join(getattr(modelo, 'feature_names_in_', []))}",
         "Hiperparámetros:",
         *[f"  {n} = {v}" for n, v in modelo.get_params().items()],
